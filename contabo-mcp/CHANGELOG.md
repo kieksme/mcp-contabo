@@ -5,6 +5,13 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0](https://github.com/kieksme/mcp-contabo/compare/2.1.0...2.2.0) (2026-11-30)
+
+
+### Added
+
+* **dashboard:** add web dashboard with VM status table and chat agent ([31863a1](https://github.com/kieksme/mcp-contabo/commit/31863a161d1498df41f2135881d149f2ca29b45b))
+
 ## [2.1.0](https://github.com/kieksme/mcp-contabo/compare/2.0.0...2.1.0) (2026-11-30)
 
 
