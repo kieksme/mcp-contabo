@@ -5,6 +5,19 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0](https://github.com/kieksme/mcp-contabo/compare/2.0.0...2.1.0) (2026-11-30)
+
+
+### Added
+
+* opt-in OpenTelemetry tracing via mcp-http-kit 0.4.1 ([50a37cc](https://github.com/kieksme/mcp-contabo/commit/50a37cc9b0b40f225f8fec4d03324ba7e4806048))
+
+
+### Changed
+
+* **deps:** bump zod from 4.4.3 to 4.6.6 in /contabo-mcp in the npm_and_yarn group across 1 directory ([#47](https://github.com/kieksme/mcp-contabo/issues/47)) ([f562d5e](https://github.com/kieksme/mcp-contabo/commit/f562d5efb01c83bbc47d4cd21175257c17d96724))
+* note API password must be set in the old Contabo UI ([#48](https://github.com/kieksme/mcp-contabo/issues/48)) ([a21fc55](https://github.com/kieksme/mcp-contabo/commit/a21fc55de2d568480695375ca8f7998410741e3a))
+
 ## [2.0.0](https://github.com/kieksme/mcp-contabo/compare/1.6.0...2.0.0) (2026-10-30)
 
 
