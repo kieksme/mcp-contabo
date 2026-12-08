@@ -5,6 +5,19 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0](https://github.com/kieksme/mcp-contabo/compare/2.1.0...2.2.0) (2026-12-08)
+
+
+### Added
+
+* **dashboard:** add web dashboard with VM status table and chat agent ([31863a1](https://github.com/kieksme/mcp-contabo/commit/31863a161d1498df41f2135881d149f2ca29b45b))
+
+
+### Changed
+
+* **deps:** bump the npm_and_yarn group across 1 directory with 2 updates ([9c0dd0b](https://github.com/kieksme/mcp-contabo/commit/9c0dd0be4e26b270e2ff188579fa5163df91b8dc))
+* **deps:** bump the npm_and_yarn group across 1 directory with 2 updates ([e25dd17](https://github.com/kieksme/mcp-contabo/commit/e25dd17c139ca676958e45b22f71c8b57daf7634))
+
 ## [2.1.0](https://github.com/kieksme/mcp-contabo/compare/2.0.0...2.1.0) (2026-11-30)
 
 
