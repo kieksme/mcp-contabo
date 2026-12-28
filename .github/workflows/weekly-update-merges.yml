@@ -1,0 +1,40 @@
+name: Weekly update and release merges
+
+on:
+  schedule:
+    - cron: '0 10 * * 1'
+      timezone: Europe/Berlin
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Report eligible pull requests without merging
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-update-merges
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # actions/checkout v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Process update PRs and Release Please PRs
+        env:
+          GH_TOKEN: ${{ secrets.MCP_WEEKLY_MERGE_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::Configure MCP_WEEKLY_MERGE_TOKEN with access to the eight repositories."
+            exit 1
+          fi
+          python3 .github/scripts/weekly-update-merges.py
