@@ -67,7 +67,7 @@ def readiness(pr):
     return "ready"
 
 
-def process(repo, phase, wait_for_release):
+def process(repo, phase, wait_for_release, refreshed):
     prs = github("pr", "list", "-R", repo, "--state", "open", "--limit", "500",
                  "--json", FIELDS)
     if len(prs) == 500:
@@ -90,7 +90,13 @@ def process(repo, phase, wait_for_release):
             comparison = github("api", f"{endpoint}/compare/main...{pr['headRefOid']}",
                                 "--jq", "{status}")
             if comparison["status"] != "ahead":
-                pending.append(f"{label}: waiting for Release Please to include current main")
+                key = (repo, number, pr["headRefOid"])
+                if not DRY_RUN and key not in refreshed:
+                    github("api", "-X", "PUT", f"{endpoint}/pulls/{number}/update-branch",
+                           "-f", f"expected_head_sha={pr['headRefOid']}")
+                    refreshed.add(key)
+                    log(f"{label}: requested a branch update before release")
+                pending.append(f"{label}: waiting for the release branch to include current main")
                 continue
         if DRY_RUN:
             log(f"{label}: eligible for merge")
@@ -115,13 +121,14 @@ def run_phase(phase, names, bounded_wait, updated):
     remaining = set(names)
     blocked = set()
     deadline = time.monotonic() + bounded_wait
+    refreshed = set()
     while remaining:
         for repo in sorted(remaining):
             try:
                 wait_for_release = (
                     phase == "release" and repo in updated and time.monotonic() - updated[repo] < 180
                 )
-                merged, pending = process(repo, phase, wait_for_release)
+                merged, pending = process(repo, phase, wait_for_release, refreshed)
             except (RuntimeError, subprocess.TimeoutExpired) as error:
                 log(f"{repo}: {error}")
                 blocked.add(repo)
