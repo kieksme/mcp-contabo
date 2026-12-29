@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   contabo-mcp:
-    runs-on: ubuntu-latest
+    runs-on: { group: homelab-public }
     defaults:
       run:
         working-directory: contabo-mcp
@@ -48,7 +48,7 @@ jobs:
         run: node -e "import('./dist/version.js').then(m => { const v = m.loadPackageVersion(); if (!/^\\d+\\.\\d+\\.\\d+/.test(v)) process.exit(1); console.log('version', v); })"
 
   dashboard:
-    runs-on: ubuntu-latest
+    runs-on: { group: homelab-public }
     defaults:
       run:
         working-directory: dashboard

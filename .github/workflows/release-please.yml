@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   release-please:
-    runs-on: ubuntu-latest
+    runs-on: { group: homelab-public }
     outputs:
       release_created: ${{ steps.release.outputs['contabo-mcp--release_created'] == 'true' || steps.release.outputs.releases_created == 'true' }}
       tag_name: ${{ steps.release.outputs['contabo-mcp--tag_name'] }}
@@ -30,7 +30,7 @@ jobs:
   trigger-publish:
     needs: release-please
     if: ${{ needs.release-please.outputs.release_created == 'true' && needs.release-please.outputs.tag_name != '' }}
-    runs-on: ubuntu-latest
+    runs-on: { group: homelab-public }
     steps:
       - name: Dispatch Release (publish.yml)
         env:
@@ -48,7 +48,7 @@ jobs:
   trigger-docker:
     needs: release-please
     if: ${{ needs.release-please.outputs.release_created == 'true' && needs.release-please.outputs.tag_name != '' }}
-    runs-on: ubuntu-latest
+    runs-on: { group: homelab-public }
     steps:
       - name: Dispatch Docker Publish (docker-publish.yml)
         env:
