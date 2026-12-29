@@ -19,7 +19,7 @@ env:
 
 jobs:
   docker:
-    runs-on: ubuntu-latest
+    runs-on: { group: homelab-public }
     permissions:
       contents: read
       packages: write
